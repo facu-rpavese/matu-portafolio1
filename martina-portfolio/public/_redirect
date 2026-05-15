@@ -1,0 +1,13 @@
+# ── Netlify: save as public/_redirects ──────────────────────
+/*  /index.html  200
+
+
+# ── Vercel: save as vercel.json in project root ──────────────
+# {
+#   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+# }
+
+
+# ── GitHub Pages: vite.config.js base option ────────────────
+# Add base: '/repo-name/' to vite.config.js if deploying to
+# a GitHub Pages sub-path (e.g. username.github.io/portfolio/)

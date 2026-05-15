@@ -1,0 +1,217 @@
+/* ─────────────────────────────────────────────────────────────
+   Google Fonts
+   ───────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+/* ─────────────────────────────────────────────────────────────
+   Tailwind Directives
+   ───────────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   CSS Custom Properties (Design Tokens)
+   Available anywhere — including inline styles if ever needed.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --color-bg-base:      #0F0E0D;
+  --color-bg-surface:   #1A1917;
+  --color-bg-subtle:    #242220;
+
+  /* Text */
+  --color-text-primary:   #F0EDE8;
+  --color-text-secondary: #A89F94;
+  --color-text-muted:     #635C55;
+
+  /* Accent */
+  --color-accent:      #C9A96E;
+  --color-accent-dim:  #9B7A48;
+  --color-accent-glow: rgba(201, 169, 110, 0.12);
+
+  /* Borders */
+  --color-border: #2E2B28;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+
+  /* Spacing rhythm */
+  --section-gap-sm:  80px;
+  --section-gap-lg: 120px;
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-default:  cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Base Reset & Defaults
+   ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Smooth scrolling for anchor links */
+  scroll-behavior: smooth;
+  /* Prevent horizontal overflow on mobile */
+  overflow-x: hidden;
+  /* Font rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Selection
+   ───────────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-accent-glow);
+  color: var(--color-accent);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Scrollbar (Webkit — subtle to match the premium aesthetic)
+   ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 5px; }
+::-webkit-scrollbar-track   { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb   { background: var(--color-bg-subtle); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ─────────────────────────────────────────────────────────────
+   Typography Base
+   ───────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Reduced Motion
+   Respects the OS-level "reduce motion" accessibility setting.
+   Framer Motion also respects this natively via useReducedMotion.
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Focus styles — visible for keyboard navigation
+   ───────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Utility Layer — Reusable Tailwind @apply components
+   These are the building blocks used across sections.
+   ───────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Section container — consistent horizontal padding & max-width */
+  .section-container {
+    @apply w-full max-w-content mx-auto px-6 md:px-8 lg:px-20;
+  }
+
+  /* Section wrapper — consistent vertical rhythm */
+  .section-wrapper {
+    @apply py-[80px] md:py-[120px];
+  }
+
+  /* Section label — the small uppercase tag above titles */
+  .section-label {
+    @apply font-sans text-xs font-medium tracking-wider uppercase text-accent;
+  }
+
+  /* Section title — the large display heading */
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl text-text-primary;
+    letter-spacing: -0.02em;
+  }
+
+  /* Divider line — subtle horizontal rule */
+  .divider {
+    @apply w-full h-px bg-border-subtle opacity-60 my-0;
+  }
+
+  /* Tag / pill — for skills, technologies, categories */
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-pill
+           text-xs font-sans font-medium tracking-wide
+           border border-border-subtle
+           text-text-secondary bg-bg-surface
+           transition-colors duration-300;
+  }
+
+  .tag:hover {
+    @apply border-accent text-accent;
+  }
+
+  /* Button — primary CTA */
+  .btn-primary {
+    @apply inline-flex items-center gap-2
+           px-6 py-3 rounded-md
+           font-sans text-sm font-medium tracking-wide
+           bg-accent text-bg-base
+           transition-all duration-300;
+  }
+
+  .btn-primary:hover {
+    @apply bg-accent-dim;
+  }
+
+  /* Button — ghost/outlined variant */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2
+           px-6 py-3 rounded-md
+           font-sans text-sm font-medium tracking-wide
+           border border-border-subtle text-text-secondary
+           transition-all duration-300;
+  }
+
+  .btn-ghost:hover {
+    @apply border-accent text-accent;
+  }
+
+}
